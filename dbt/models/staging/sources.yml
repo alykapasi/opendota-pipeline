@@ -1,0 +1,12 @@
+# dbt/models/staging/sources.yml
+
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: heroes
+        description: "Raw hero metadata from OpenDota /heroes endpoint"
+      - name: matches
+        description: "Raw match data from OpenDota /publicMatches endpoint"
