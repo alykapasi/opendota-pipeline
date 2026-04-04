@@ -1,0 +1,75 @@
+[2026-04-04T01:00:41.065+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-04T01:00:41.089+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: hero_meta_dag.dbt_run_heroes manual__2026-04-04T01:00:37.589186+00:00 [queued]>
+[2026-04-04T01:00:41.094+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: hero_meta_dag.dbt_run_heroes manual__2026-04-04T01:00:37.589186+00:00 [queued]>
+[2026-04-04T01:00:41.095+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-04-04T01:00:41.108+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): dbt_run_heroes> on 2026-04-04 01:00:37.589186+00:00
+[2026-04-04T01:00:41.118+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=599) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-04T01:00:41.119+0000] {standard_task_runner.py:63} INFO - Started process 605 to run task
+[2026-04-04T01:00:41.118+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'hero_meta_dag', 'dbt_run_heroes', 'manual__2026-04-04T01:00:37.589186+00:00', '--job-id', '112', '--raw', '--subdir', 'DAGS_FOLDER/hero_meta_dag.py', '--cfg-path', '/tmp/tmph9sqcetu']
+[2026-04-04T01:00:41.120+0000] {standard_task_runner.py:91} INFO - Job 112: Subtask dbt_run_heroes
+[2026-04-04T01:00:41.174+0000] {task_command.py:426} INFO - Running <TaskInstance: hero_meta_dag.dbt_run_heroes manual__2026-04-04T01:00:37.589186+00:00 [running]> on host 644e61ec38b1
+[2026-04-04T01:00:41.292+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='opendota' AIRFLOW_CTX_DAG_ID='hero_meta_dag' AIRFLOW_CTX_TASK_ID='dbt_run_heroes' AIRFLOW_CTX_EXECUTION_DATE='2026-04-04T01:00:37.589186+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-04T01:00:37.589186+00:00'
+[2026-04-04T01:00:41.294+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-04T01:00:41.313+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-04-04T01:00:41.315+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/airflow/project/dbt && dbt deps --profiles-dir . && dbt run --profiles-dir . --select stg_heroes dim_heroes']
+[2026-04-04T01:00:41.325+0000] {subprocess.py:86} INFO - Output:
+[2026-04-04T01:00:43.582+0000] {subprocess.py:93} INFO - [0m01:00:43  Running with dbt=1.9.0
+[2026-04-04T01:00:44.313+0000] {subprocess.py:93} INFO - [0m01:00:44  Encountered an error:
+[2026-04-04T01:00:44.317+0000] {subprocess.py:93} INFO - [Errno 39] Directory not empty: 'models'
+[2026-04-04T01:00:44.318+0000] {subprocess.py:93} INFO - [0m01:00:44  Traceback (most recent call last):
+[2026-04-04T01:00:44.319+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt/cli/requires.py", line 153, in wrapper
+[2026-04-04T01:00:44.322+0000] {subprocess.py:93} INFO -     result, success = func(*args, **kwargs)
+[2026-04-04T01:00:44.324+0000] {subprocess.py:93} INFO -                       ^^^^^^^^^^^^^^^^^^^^^
+[2026-04-04T01:00:44.326+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt/cli/requires.py", line 103, in wrapper
+[2026-04-04T01:00:44.327+0000] {subprocess.py:93} INFO -     return func(*args, **kwargs)
+[2026-04-04T01:00:44.328+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^^^^^^^^^^^
+[2026-04-04T01:00:44.329+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt/cli/requires.py", line 218, in wrapper
+[2026-04-04T01:00:44.330+0000] {subprocess.py:93} INFO -     return func(*args, **kwargs)
+[2026-04-04T01:00:44.331+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^^^^^^^^^^^
+[2026-04-04T01:00:44.332+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt/cli/requires.py", line 264, in wrapper
+[2026-04-04T01:00:44.332+0000] {subprocess.py:93} INFO -     return func(*args, **kwargs)
+[2026-04-04T01:00:44.335+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^^^^^^^^^^^
+[2026-04-04T01:00:44.337+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt/cli/main.py", line 455, in deps
+[2026-04-04T01:00:44.340+0000] {subprocess.py:93} INFO -     results = task.run()
+[2026-04-04T01:00:44.340+0000] {subprocess.py:93} INFO -               ^^^^^^^^^^
+[2026-04-04T01:00:44.340+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt/task/deps.py", line 227, in run
+[2026-04-04T01:00:44.341+0000] {subprocess.py:93} INFO -     system.rmtree(self.project.packages_install_path)
+[2026-04-04T01:00:44.342+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt_common/clients/system.py", line 715, in rmtree
+[2026-04-04T01:00:44.343+0000] {subprocess.py:93} INFO -     return shutil.rmtree(path, onerror=chmod_and_retry)
+[2026-04-04T01:00:44.345+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-04-04T01:00:44.346+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/shutil.py", line 785, in rmtree
+[2026-04-04T01:00:44.347+0000] {subprocess.py:93} INFO -     _rmtree_safe_fd(fd, path, onexc)
+[2026-04-04T01:00:44.348+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/shutil.py", line 686, in _rmtree_safe_fd
+[2026-04-04T01:00:44.348+0000] {subprocess.py:93} INFO -     _rmtree_safe_fd(dirfd, fullname, onexc)
+[2026-04-04T01:00:44.349+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/shutil.py", line 686, in _rmtree_safe_fd
+[2026-04-04T01:00:44.349+0000] {subprocess.py:93} INFO -     _rmtree_safe_fd(dirfd, fullname, onexc)
+[2026-04-04T01:00:44.350+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/shutil.py", line 697, in _rmtree_safe_fd
+[2026-04-04T01:00:44.351+0000] {subprocess.py:93} INFO -     onexc(os.rmdir, fullname, err)
+[2026-04-04T01:00:44.351+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/shutil.py", line 764, in onexc
+[2026-04-04T01:00:44.352+0000] {subprocess.py:93} INFO -     return onerror(func, path, exc_info)
+[2026-04-04T01:00:44.353+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-04-04T01:00:44.354+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/shutil.py", line 695, in _rmtree_safe_fd
+[2026-04-04T01:00:44.354+0000] {subprocess.py:93} INFO -     os.rmdir(entry.name, dir_fd=topfd)
+[2026-04-04T01:00:44.355+0000] {subprocess.py:93} INFO - OSError: [Errno 39] Directory not empty: 'models'
+[2026-04-04T01:00:44.355+0000] {subprocess.py:93} INFO - 
+[2026-04-04T01:00:47.020+0000] {subprocess.py:97} INFO - Command exited with return code 2
+[2026-04-04T01:00:47.024+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-04T01:00:47.061+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 2.
+[2026-04-04T01:00:47.069+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=hero_meta_dag, task_id=dbt_run_heroes, run_id=manual__2026-04-04T01:00:37.589186+00:00, execution_date=20260404T010037, start_date=20260404T010041, end_date=20260404T010047
+[2026-04-04T01:00:47.093+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 112 for task dbt_run_heroes (Bash command failed. The command returned a non-zero exit code 2.; 605)
+[2026-04-04T01:00:47.141+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-04-04T01:00:47.168+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-04-04T01:00:47.170+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

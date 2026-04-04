@@ -1,0 +1,51 @@
+[2026-04-04T01:03:47.516+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-04T01:03:47.534+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: match_pipeline_dag.dbt_test_matches manual__2026-04-04T01:01:35.488848+00:00 [queued]>
+[2026-04-04T01:03:47.539+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: match_pipeline_dag.dbt_test_matches manual__2026-04-04T01:01:35.488848+00:00 [queued]>
+[2026-04-04T01:03:47.539+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-04-04T01:03:47.546+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): dbt_test_matches> on 2026-04-04 01:01:35.488848+00:00
+[2026-04-04T01:03:47.550+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=1759) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-04T01:03:47.551+0000] {standard_task_runner.py:63} INFO - Started process 1760 to run task
+[2026-04-04T01:03:47.550+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'match_pipeline_dag', 'dbt_test_matches', 'manual__2026-04-04T01:01:35.488848+00:00', '--job-id', '223', '--raw', '--subdir', 'DAGS_FOLDER/match_pipeline_dag.py', '--cfg-path', '/tmp/tmpht50j7oy']
+[2026-04-04T01:03:47.552+0000] {standard_task_runner.py:91} INFO - Job 223: Subtask dbt_test_matches
+[2026-04-04T01:03:47.584+0000] {task_command.py:426} INFO - Running <TaskInstance: match_pipeline_dag.dbt_test_matches manual__2026-04-04T01:01:35.488848+00:00 [running]> on host 644e61ec38b1
+[2026-04-04T01:03:47.638+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='opendota' AIRFLOW_CTX_DAG_ID='match_pipeline_dag' AIRFLOW_CTX_TASK_ID='dbt_test_matches' AIRFLOW_CTX_EXECUTION_DATE='2026-04-04T01:01:35.488848+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-04T01:01:35.488848+00:00'
+[2026-04-04T01:03:47.639+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-04T01:03:47.645+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-04-04T01:03:47.645+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/airflow/project/dbt && dbt test --profiles-dir . --select fct_matches fct_match_heroes']
+[2026-04-04T01:03:47.651+0000] {subprocess.py:86} INFO - Output:
+[2026-04-04T01:03:49.088+0000] {subprocess.py:93} INFO - [0m01:03:49  Running with dbt=1.9.0
+[2026-04-04T01:03:49.230+0000] {subprocess.py:93} INFO - [0m01:03:49  Registered adapter: postgres=1.9.0
+[2026-04-04T01:03:49.496+0000] {subprocess.py:93} INFO - [0m01:03:49  Found 6 models, 13 data tests, 2 sources, 550 macros
+[2026-04-04T01:03:49.499+0000] {subprocess.py:93} INFO - [0m01:03:49
+[2026-04-04T01:03:49.499+0000] {subprocess.py:93} INFO - [0m01:03:49  Concurrency: 4 threads (target='dev')
+[2026-04-04T01:03:49.499+0000] {subprocess.py:93} INFO - [0m01:03:49
+[2026-04-04T01:03:49.573+0000] {subprocess.py:93} INFO - [0m01:03:49  1 of 9 START test accepted_values_fct_match_heroes_is_winner__True__False ...... [RUN]
+[2026-04-04T01:03:49.574+0000] {subprocess.py:93} INFO - [0m01:03:49  2 of 9 START test not_null_fct_match_heroes_hero_id ............................ [RUN]
+[2026-04-04T01:03:49.574+0000] {subprocess.py:93} INFO - [0m01:03:49  3 of 9 START test not_null_fct_match_heroes_is_winner .......................... [RUN]
+[2026-04-04T01:03:49.575+0000] {subprocess.py:93} INFO - [0m01:03:49  4 of 9 START test not_null_fct_match_heroes_match_hero_id ...................... [RUN]
+[2026-04-04T01:03:49.644+0000] {subprocess.py:93} INFO - [0m01:03:49  2 of 9 PASS not_null_fct_match_heroes_hero_id .................................. [[32mPASS[0m in 0.07s]
+[2026-04-04T01:03:49.645+0000] {subprocess.py:93} INFO - [0m01:03:49  1 of 9 PASS accepted_values_fct_match_heroes_is_winner__True__False ............ [[32mPASS[0m in 0.07s]
+[2026-04-04T01:03:49.646+0000] {subprocess.py:93} INFO - [0m01:03:49  4 of 9 PASS not_null_fct_match_heroes_match_hero_id ............................ [[32mPASS[0m in 0.07s]
+[2026-04-04T01:03:49.647+0000] {subprocess.py:93} INFO - [0m01:03:49  3 of 9 PASS not_null_fct_match_heroes_is_winner ................................ [[32mPASS[0m in 0.07s]
+[2026-04-04T01:03:49.651+0000] {subprocess.py:93} INFO - [0m01:03:49  5 of 9 START test not_null_fct_matches_duration_minutes ........................ [RUN]
+[2026-04-04T01:03:49.652+0000] {subprocess.py:93} INFO - [0m01:03:49  6 of 9 START test not_null_fct_matches_match_id ................................ [RUN]
+[2026-04-04T01:03:49.652+0000] {subprocess.py:93} INFO - [0m01:03:49  7 of 9 START test relationships_fct_match_heroes_hero_id__hero_id__ref_dim_heroes_  [RUN]
+[2026-04-04T01:03:49.653+0000] {subprocess.py:93} INFO - [0m01:03:49  8 of 9 START test unique_fct_match_heroes_match_hero_id ........................ [RUN]
+[2026-04-04T01:03:49.705+0000] {subprocess.py:93} INFO - [0m01:03:49  6 of 9 PASS not_null_fct_matches_match_id ...................................... [[32mPASS[0m in 0.05s]
+[2026-04-04T01:03:49.706+0000] {subprocess.py:93} INFO - [0m01:03:49  5 of 9 PASS not_null_fct_matches_duration_minutes .............................. [[32mPASS[0m in 0.05s]
+[2026-04-04T01:03:49.709+0000] {subprocess.py:93} INFO - [0m01:03:49  7 of 9 PASS relationships_fct_match_heroes_hero_id__hero_id__ref_dim_heroes_ ... [[32mPASS[0m in 0.05s]
+[2026-04-04T01:03:49.712+0000] {subprocess.py:93} INFO - [0m01:03:49  9 of 9 START test unique_fct_matches_match_id .................................. [RUN]
+[2026-04-04T01:03:49.712+0000] {subprocess.py:93} INFO - [0m01:03:49  8 of 9 PASS unique_fct_match_heroes_match_hero_id .............................. [[32mPASS[0m in 0.06s]
+[2026-04-04T01:03:49.731+0000] {subprocess.py:93} INFO - [0m01:03:49  9 of 9 PASS unique_fct_matches_match_id ........................................ [[32mPASS[0m in 0.02s]
+[2026-04-04T01:03:49.742+0000] {subprocess.py:93} INFO - [0m01:03:49
+[2026-04-04T01:03:49.743+0000] {subprocess.py:93} INFO - [0m01:03:49  Finished running 9 data tests in 0 hours 0 minutes and 0.24 seconds (0.24s).
+[2026-04-04T01:03:49.777+0000] {subprocess.py:93} INFO - [0m01:03:49
+[2026-04-04T01:03:49.778+0000] {subprocess.py:93} INFO - [0m01:03:49  [32mCompleted successfully[0m
+[2026-04-04T01:03:49.778+0000] {subprocess.py:93} INFO - [0m01:03:49
+[2026-04-04T01:03:49.779+0000] {subprocess.py:93} INFO - [0m01:03:49  Done. PASS=9 WARN=0 ERROR=0 SKIP=0 TOTAL=9
+[2026-04-04T01:03:51.359+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-04-04T01:03:51.361+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-04T01:03:51.393+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=match_pipeline_dag, task_id=dbt_test_matches, run_id=manual__2026-04-04T01:01:35.488848+00:00, execution_date=20260404T010135, start_date=20260404T010347, end_date=20260404T010351
+[2026-04-04T01:03:51.438+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-04-04T01:03:51.458+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-04-04T01:03:51.459+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

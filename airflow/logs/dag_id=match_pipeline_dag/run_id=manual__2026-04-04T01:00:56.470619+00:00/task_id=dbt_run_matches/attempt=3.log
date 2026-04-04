@@ -1,0 +1,41 @@
+[2026-04-04T01:05:22.927+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-04T01:05:22.951+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: match_pipeline_dag.dbt_run_matches manual__2026-04-04T01:00:56.470619+00:00 [queued]>
+[2026-04-04T01:05:22.956+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: match_pipeline_dag.dbt_run_matches manual__2026-04-04T01:00:56.470619+00:00 [queued]>
+[2026-04-04T01:05:22.956+0000] {taskinstance.py:2306} INFO - Starting attempt 3 of 3
+[2026-04-04T01:05:22.963+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): dbt_run_matches> on 2026-04-04 01:00:56.470619+00:00
+[2026-04-04T01:05:22.969+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=1950) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-04T01:05:22.968+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'match_pipeline_dag', 'dbt_run_matches', 'manual__2026-04-04T01:00:56.470619+00:00', '--job-id', '233', '--raw', '--subdir', 'DAGS_FOLDER/match_pipeline_dag.py', '--cfg-path', '/tmp/tmp3hxoh8pa']
+[2026-04-04T01:05:22.970+0000] {standard_task_runner.py:91} INFO - Job 233: Subtask dbt_run_matches
+[2026-04-04T01:05:22.970+0000] {standard_task_runner.py:63} INFO - Started process 1951 to run task
+[2026-04-04T01:05:23.012+0000] {task_command.py:426} INFO - Running <TaskInstance: match_pipeline_dag.dbt_run_matches manual__2026-04-04T01:00:56.470619+00:00 [running]> on host 644e61ec38b1
+[2026-04-04T01:05:23.073+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='opendota' AIRFLOW_CTX_DAG_ID='match_pipeline_dag' AIRFLOW_CTX_TASK_ID='dbt_run_matches' AIRFLOW_CTX_EXECUTION_DATE='2026-04-04T01:00:56.470619+00:00' AIRFLOW_CTX_TRY_NUMBER='3' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-04T01:00:56.470619+00:00'
+[2026-04-04T01:05:23.073+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-04T01:05:23.081+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-04-04T01:05:23.081+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/airflow/project/dbt && dbt run --profiles-dir . --select stg_matches stg_match_heroes fct_matches fct_match_heroes']
+[2026-04-04T01:05:23.086+0000] {subprocess.py:86} INFO - Output:
+[2026-04-04T01:05:24.371+0000] {subprocess.py:93} INFO - [0m01:05:24  Running with dbt=1.9.0
+[2026-04-04T01:05:24.504+0000] {subprocess.py:93} INFO - [0m01:05:24  Registered adapter: postgres=1.9.0
+[2026-04-04T01:05:24.740+0000] {subprocess.py:93} INFO - [0m01:05:24  Found 6 models, 13 data tests, 2 sources, 550 macros
+[2026-04-04T01:05:24.742+0000] {subprocess.py:93} INFO - [0m01:05:24
+[2026-04-04T01:05:24.743+0000] {subprocess.py:93} INFO - [0m01:05:24  Concurrency: 4 threads (target='dev')
+[2026-04-04T01:05:24.743+0000] {subprocess.py:93} INFO - [0m01:05:24
+[2026-04-04T01:05:24.819+0000] {subprocess.py:93} INFO - [0m01:05:24  1 of 4 START sql view model public_staging.stg_matches ......................... [RUN]
+[2026-04-04T01:05:24.887+0000] {subprocess.py:93} INFO - [0m01:05:24  1 of 4 OK created sql view model public_staging.stg_matches .................... [[32mCREATE VIEW[0m in 0.07s]
+[2026-04-04T01:05:24.889+0000] {subprocess.py:93} INFO - [0m01:05:24  2 of 4 START sql table model public_marts.fct_matches .......................... [RUN]
+[2026-04-04T01:05:24.890+0000] {subprocess.py:93} INFO - [0m01:05:24  3 of 4 START sql view model public_staging.stg_match_heroes .................... [RUN]
+[2026-04-04T01:05:24.957+0000] {subprocess.py:93} INFO - [0m01:05:24  3 of 4 OK created sql view model public_staging.stg_match_heroes ............... [[32mCREATE VIEW[0m in 0.07s]
+[2026-04-04T01:05:24.964+0000] {subprocess.py:93} INFO - [0m01:05:24  4 of 4 START sql table model public_marts.fct_match_heroes ..................... [RUN]
+[2026-04-04T01:05:24.971+0000] {subprocess.py:93} INFO - [0m01:05:24  2 of 4 OK created sql table model public_marts.fct_matches ..................... [[32mSELECT 2300[0m in 0.08s]
+[2026-04-04T01:05:25.030+0000] {subprocess.py:93} INFO - [0m01:05:25  4 of 4 OK created sql table model public_marts.fct_match_heroes ................ [[32mSELECT 13770[0m in 0.07s]
+[2026-04-04T01:05:25.040+0000] {subprocess.py:93} INFO - [0m01:05:25
+[2026-04-04T01:05:25.040+0000] {subprocess.py:93} INFO - [0m01:05:25  Finished running 2 table models, 2 view models in 0 hours 0 minutes and 0.30 seconds (0.30s).
+[2026-04-04T01:05:25.071+0000] {subprocess.py:93} INFO - [0m01:05:25
+[2026-04-04T01:05:25.071+0000] {subprocess.py:93} INFO - [0m01:05:25  [32mCompleted successfully[0m
+[2026-04-04T01:05:25.072+0000] {subprocess.py:93} INFO - [0m01:05:25
+[2026-04-04T01:05:25.072+0000] {subprocess.py:93} INFO - [0m01:05:25  Done. PASS=4 WARN=0 ERROR=0 SKIP=0 TOTAL=4
+[2026-04-04T01:05:30.551+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-04-04T01:05:30.556+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-04T01:05:30.598+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=match_pipeline_dag, task_id=dbt_run_matches, run_id=manual__2026-04-04T01:00:56.470619+00:00, execution_date=20260404T010056, start_date=20260404T010522, end_date=20260404T010530
+[2026-04-04T01:05:30.664+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-04-04T01:05:30.695+0000] {taskinstance.py:3498} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-04-04T01:05:30.699+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

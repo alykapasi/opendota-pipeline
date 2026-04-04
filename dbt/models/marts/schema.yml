@@ -7,11 +7,11 @@ models:
     description: "One row per Dota2 hero"
     columns:
       - name: hero_id
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: primary_attr
-        tests:
+        data_tests:
           - not_null
           - accepted_values: 
               values: ['str', 'agi', 'int', 'all']
@@ -20,29 +20,28 @@ models:
     description: "One row per match"
     columns:
       - name: match_id
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: duration_minutes
-        tests:
+        data_tests:
           - not_null
 
   - name: fct_match_heroes
     description: "One row per hero per match - primary analytical gain"
     columns:
       - name: match_hero_id
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: hero_id
-        tests:
+        data_tests:
           - not_null
           - relationships:
-              arguments:
                 to: ref('dim_heroes')
                 field: hero_id
       - name: is_winner
-        tests:
+        data_tests:
           - not_null
           - accepted_values:
               values: [true, false]

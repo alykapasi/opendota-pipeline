@@ -1,0 +1,82 @@
+[2026-04-04T01:05:47.991+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-04T01:05:48.023+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: hero_meta_dag.dbt_run_heroes manual__2026-04-04T01:00:30.714482+00:00 [queued]>
+[2026-04-04T01:05:48.029+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: hero_meta_dag.dbt_run_heroes manual__2026-04-04T01:00:30.714482+00:00 [queued]>
+[2026-04-04T01:05:48.032+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 2
+[2026-04-04T01:05:48.045+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): dbt_run_heroes> on 2026-04-04 01:00:30.714482+00:00
+[2026-04-04T01:05:48.057+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=2193) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-04T01:05:48.055+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'hero_meta_dag', 'dbt_run_heroes', 'manual__2026-04-04T01:00:30.714482+00:00', '--job-id', '256', '--raw', '--subdir', 'DAGS_FOLDER/hero_meta_dag.py', '--cfg-path', '/tmp/tmp4uctxt21']
+[2026-04-04T01:05:48.062+0000] {standard_task_runner.py:91} INFO - Job 256: Subtask dbt_run_heroes
+[2026-04-04T01:05:48.061+0000] {standard_task_runner.py:63} INFO - Started process 2202 to run task
+[2026-04-04T01:05:48.178+0000] {task_command.py:426} INFO - Running <TaskInstance: hero_meta_dag.dbt_run_heroes manual__2026-04-04T01:00:30.714482+00:00 [running]> on host 644e61ec38b1
+[2026-04-04T01:05:48.293+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='opendota' AIRFLOW_CTX_DAG_ID='hero_meta_dag' AIRFLOW_CTX_TASK_ID='dbt_run_heroes' AIRFLOW_CTX_EXECUTION_DATE='2026-04-04T01:00:30.714482+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-04T01:00:30.714482+00:00'
+[2026-04-04T01:05:48.294+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-04T01:05:48.304+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-04-04T01:05:48.305+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/airflow/project/dbt && dbt deps --profiles-dir . && dbt run --profiles-dir . --select stg_heroes dim_heroes']
+[2026-04-04T01:05:48.314+0000] {subprocess.py:86} INFO - Output:
+[2026-04-04T01:05:51.088+0000] {subprocess.py:93} INFO - [0m01:05:51  Running with dbt=1.9.0
+[2026-04-04T01:05:52.094+0000] {subprocess.py:93} INFO - [0m01:05:52  Installing dbt-labs/dbt_utils
+[2026-04-04T01:05:53.706+0000] {subprocess.py:93} INFO - [0m01:05:53  Encountered an error:
+[2026-04-04T01:05:53.708+0000] {subprocess.py:93} INFO - [Errno 17] File exists: 'dbt_packages/dbt-utils-1.3.0/macros/sql'
+[2026-04-04T01:05:53.716+0000] {subprocess.py:93} INFO - [0m01:05:53  Traceback (most recent call last):
+[2026-04-04T01:05:53.717+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt/cli/requires.py", line 153, in wrapper
+[2026-04-04T01:05:53.720+0000] {subprocess.py:93} INFO -     result, success = func(*args, **kwargs)
+[2026-04-04T01:05:53.721+0000] {subprocess.py:93} INFO -                       ^^^^^^^^^^^^^^^^^^^^^
+[2026-04-04T01:05:53.722+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt/cli/requires.py", line 103, in wrapper
+[2026-04-04T01:05:53.723+0000] {subprocess.py:93} INFO -     return func(*args, **kwargs)
+[2026-04-04T01:05:53.723+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^^^^^^^^^^^
+[2026-04-04T01:05:53.724+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt/cli/requires.py", line 218, in wrapper
+[2026-04-04T01:05:53.725+0000] {subprocess.py:93} INFO -     return func(*args, **kwargs)
+[2026-04-04T01:05:53.726+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^^^^^^^^^^^
+[2026-04-04T01:05:53.730+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt/cli/requires.py", line 264, in wrapper
+[2026-04-04T01:05:53.734+0000] {subprocess.py:93} INFO -     return func(*args, **kwargs)
+[2026-04-04T01:05:53.736+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^^^^^^^^^^^
+[2026-04-04T01:05:53.739+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt/cli/main.py", line 455, in deps
+[2026-04-04T01:05:53.739+0000] {subprocess.py:93} INFO -     results = task.run()
+[2026-04-04T01:05:53.740+0000] {subprocess.py:93} INFO -               ^^^^^^^^^^
+[2026-04-04T01:05:53.741+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt/task/deps.py", line 254, in run
+[2026-04-04T01:05:53.742+0000] {subprocess.py:93} INFO -     package.install(self.project, renderer)
+[2026-04-04T01:05:53.742+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt/deps/registry.py", line 63, in install
+[2026-04-04T01:05:53.743+0000] {subprocess.py:93} INFO -     self._install(project, renderer)
+[2026-04-04T01:05:53.743+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt/deps/base.py", line 121, in _install
+[2026-04-04T01:05:53.743+0000] {subprocess.py:93} INFO -     connection_exception_retry(download_untar_fn, 5)
+[2026-04-04T01:05:53.744+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt_common/utils/connection.py", line 22, in connection_exception_retry
+[2026-04-04T01:05:53.744+0000] {subprocess.py:93} INFO -     return fn()
+[2026-04-04T01:05:53.744+0000] {subprocess.py:93} INFO -            ^^^^
+[2026-04-04T01:05:53.745+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt/deps/base.py", line 133, in download_and_untar
+[2026-04-04T01:05:53.745+0000] {subprocess.py:93} INFO -     system.untar_package(tar_path, deps_path, package_name)
+[2026-04-04T01:05:53.746+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt_common/clients/system.py", line 641, in untar_package
+[2026-04-04T01:05:53.746+0000] {subprocess.py:93} INFO -     safe_extract(tarball, dest_dir)
+[2026-04-04T01:05:53.746+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.12/site-packages/dbt_common/clients/system.py", line 634, in safe_extract
+[2026-04-04T01:05:53.747+0000] {subprocess.py:93} INFO -     tarball.extractall(path, members=members)
+[2026-04-04T01:05:53.748+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/tarfile.py", line 2269, in extractall
+[2026-04-04T01:05:53.748+0000] {subprocess.py:93} INFO -     self._extract_one(tarinfo, path, set_attrs=not tarinfo.isdir(),
+[2026-04-04T01:05:53.749+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/tarfile.py", line 2336, in _extract_one
+[2026-04-04T01:05:53.749+0000] {subprocess.py:93} INFO -     self._handle_fatal_error(e)
+[2026-04-04T01:05:53.750+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/tarfile.py", line 2332, in _extract_one
+[2026-04-04T01:05:53.750+0000] {subprocess.py:93} INFO -     self._extract_member(tarinfo, os.path.join(path, tarinfo.name),
+[2026-04-04T01:05:53.751+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/tarfile.py", line 2407, in _extract_member
+[2026-04-04T01:05:53.751+0000] {subprocess.py:93} INFO -     os.makedirs(upperdirs)
+[2026-04-04T01:05:53.751+0000] {subprocess.py:93} INFO -   File "<frozen os>", line 225, in makedirs
+[2026-04-04T01:05:53.752+0000] {subprocess.py:93} INFO - FileExistsError: [Errno 17] File exists: 'dbt_packages/dbt-utils-1.3.0/macros/sql'
+[2026-04-04T01:05:53.752+0000] {subprocess.py:93} INFO - 
+[2026-04-04T01:05:58.127+0000] {subprocess.py:97} INFO - Command exited with return code 2
+[2026-04-04T01:05:58.130+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-04T01:05:58.153+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 2.
+[2026-04-04T01:05:58.159+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=hero_meta_dag, task_id=dbt_run_heroes, run_id=manual__2026-04-04T01:00:30.714482+00:00, execution_date=20260404T010030, start_date=20260404T010548, end_date=20260404T010558
+[2026-04-04T01:05:58.174+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 256 for task dbt_run_heroes (Bash command failed. The command returned a non-zero exit code 2.; 2202)
+[2026-04-04T01:05:58.183+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-04-04T01:05:58.221+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-04-04T01:05:58.227+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

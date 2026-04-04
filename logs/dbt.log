@@ -1,0 +1,16 @@
+[0m06:20:38.506796 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108bb8440>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109c0bd90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109c0bed0>]}
+
+
+============================== 06:20:38.510592 | 81045bad-8996-4bdf-a301-03ed16dcd70d ==============================
+[0m06:20:38.510592 [info ] [MainThread]: Running with dbt=1.11.7
+[0m06:20:38.510919 [debug] [MainThread]: running dbt with arguments {'indirect_selection': 'eager', 'log_cache_events': 'False', 'target_path': 'None', 'send_anonymous_usage_stats': 'True', 'fail_fast': 'False', 'no_print': 'None', 'use_experimental_parser': 'False', 'log_path': 'logs', 'version_check': 'True', 'empty': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_format': 'default', 'cache_selected_only': 'False', 'invocation_command': 'dbt run --profiles-dir . --target local', 'use_colors': 'True', 'static_parser': 'True', 'debug': 'False', 'partial_parse': 'True', 'quiet': 'False', 'profiles_dir': '.', 'warn_error': 'None', 'write_json': 'True', 'printer_width': '80', 'introspect': 'True'}
+[0m06:20:38.511269 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /Users/alykapasi/Desktop/projects/opendota-pipeline/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m06:20:38.513199 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.05401417, "process_in_blocks": "0", "process_kernel_time": 0.19261, "process_mem_max_rss": "113590272", "process_out_blocks": "0", "process_user_time": 0.827747}
+[0m06:20:38.513471 [debug] [MainThread]: Command `dbt run` failed at 06:20:38.513418 after 0.05 seconds
+[0m06:20:38.513630 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109c789d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109c5d490>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109c9c7c0>]}
+[0m06:20:38.513783 [debug] [MainThread]: Flushing usage events
+[0m06:20:40.004981 [debug] [MainThread]: An error was encountered while trying to flush usage events

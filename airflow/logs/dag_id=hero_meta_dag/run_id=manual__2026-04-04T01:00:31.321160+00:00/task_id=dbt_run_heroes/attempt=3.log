@@ -1,0 +1,44 @@
+[2026-04-04T01:09:06.655+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-04T01:09:06.690+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: hero_meta_dag.dbt_run_heroes manual__2026-04-04T01:00:31.321160+00:00 [queued]>
+[2026-04-04T01:09:06.696+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: hero_meta_dag.dbt_run_heroes manual__2026-04-04T01:00:31.321160+00:00 [queued]>
+[2026-04-04T01:09:06.697+0000] {taskinstance.py:2306} INFO - Starting attempt 3 of 4
+[2026-04-04T01:09:06.705+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): dbt_run_heroes> on 2026-04-04 01:00:31.321160+00:00
+[2026-04-04T01:09:06.712+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'hero_meta_dag', 'dbt_run_heroes', 'manual__2026-04-04T01:00:31.321160+00:00', '--job-id', '277', '--raw', '--subdir', 'DAGS_FOLDER/hero_meta_dag.py', '--cfg-path', '/tmp/tmp1q6jefk7']
+[2026-04-04T01:09:06.713+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=2609) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-04T01:09:06.714+0000] {standard_task_runner.py:91} INFO - Job 277: Subtask dbt_run_heroes
+[2026-04-04T01:09:06.715+0000] {standard_task_runner.py:63} INFO - Started process 2610 to run task
+[2026-04-04T01:09:06.786+0000] {task_command.py:426} INFO - Running <TaskInstance: hero_meta_dag.dbt_run_heroes manual__2026-04-04T01:00:31.321160+00:00 [running]> on host 644e61ec38b1
+[2026-04-04T01:09:06.870+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='opendota' AIRFLOW_CTX_DAG_ID='hero_meta_dag' AIRFLOW_CTX_TASK_ID='dbt_run_heroes' AIRFLOW_CTX_EXECUTION_DATE='2026-04-04T01:00:31.321160+00:00' AIRFLOW_CTX_TRY_NUMBER='3' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-04T01:00:31.321160+00:00'
+[2026-04-04T01:09:06.871+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-04T01:09:06.878+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-04-04T01:09:06.879+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/airflow/project/dbt && dbt deps --profiles-dir . && dbt run --profiles-dir . --select stg_heroes dim_heroes']
+[2026-04-04T01:09:06.886+0000] {subprocess.py:86} INFO - Output:
+[2026-04-04T01:09:08.246+0000] {subprocess.py:93} INFO - [0m01:09:08  Running with dbt=1.9.0
+[2026-04-04T01:09:08.689+0000] {subprocess.py:93} INFO - [0m01:09:08  Installing dbt-labs/dbt_utils
+[2026-04-04T01:09:09.526+0000] {subprocess.py:93} INFO - [0m01:09:09  Installed from version 1.3.0
+[2026-04-04T01:09:09.527+0000] {subprocess.py:93} INFO - [0m01:09:09  Updated version available: 1.3.3
+[2026-04-04T01:09:09.528+0000] {subprocess.py:93} INFO - [0m01:09:09
+[2026-04-04T01:09:09.528+0000] {subprocess.py:93} INFO - [0m01:09:09  Updates available for packages: ['dbt-labs/dbt_utils']
+[2026-04-04T01:09:09.529+0000] {subprocess.py:93} INFO - Update your versions in packages.yml, then run dbt deps
+[2026-04-04T01:09:12.361+0000] {subprocess.py:93} INFO - [0m01:09:12  Running with dbt=1.9.0
+[2026-04-04T01:09:12.500+0000] {subprocess.py:93} INFO - [0m01:09:12  Registered adapter: postgres=1.9.0
+[2026-04-04T01:09:12.750+0000] {subprocess.py:93} INFO - [0m01:09:12  Found 6 models, 13 data tests, 2 sources, 550 macros
+[2026-04-04T01:09:12.752+0000] {subprocess.py:93} INFO - [0m01:09:12
+[2026-04-04T01:09:12.753+0000] {subprocess.py:93} INFO - [0m01:09:12  Concurrency: 4 threads (target='dev')
+[2026-04-04T01:09:12.753+0000] {subprocess.py:93} INFO - [0m01:09:12
+[2026-04-04T01:09:12.839+0000] {subprocess.py:93} INFO - [0m01:09:12  1 of 2 START sql view model public_staging.stg_heroes .......................... [RUN]
+[2026-04-04T01:09:12.917+0000] {subprocess.py:93} INFO - [0m01:09:12  1 of 2 OK created sql view model public_staging.stg_heroes ..................... [[32mCREATE VIEW[0m in 0.08s]
+[2026-04-04T01:09:12.920+0000] {subprocess.py:93} INFO - [0m01:09:12  2 of 2 START sql table model public_marts.dim_heroes ........................... [RUN]
+[2026-04-04T01:09:12.971+0000] {subprocess.py:93} INFO - [0m01:09:12  2 of 2 OK created sql table model public_marts.dim_heroes ...................... [[32mSELECT 127[0m in 0.05s]
+[2026-04-04T01:09:12.984+0000] {subprocess.py:93} INFO - [0m01:09:12
+[2026-04-04T01:09:12.985+0000] {subprocess.py:93} INFO - [0m01:09:12  Finished running 1 table model, 1 view model in 0 hours 0 minutes and 0.23 seconds (0.23s).
+[2026-04-04T01:09:13.028+0000] {subprocess.py:93} INFO - [0m01:09:13
+[2026-04-04T01:09:13.029+0000] {subprocess.py:93} INFO - [0m01:09:13  [32mCompleted successfully[0m
+[2026-04-04T01:09:13.029+0000] {subprocess.py:93} INFO - [0m01:09:13
+[2026-04-04T01:09:13.030+0000] {subprocess.py:93} INFO - [0m01:09:13  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
+[2026-04-04T01:09:15.175+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-04-04T01:09:15.176+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-04T01:09:15.197+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=hero_meta_dag, task_id=dbt_run_heroes, run_id=manual__2026-04-04T01:00:31.321160+00:00, execution_date=20260404T010031, start_date=20260404T010906, end_date=20260404T010915
+[2026-04-04T01:09:15.221+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-04-04T01:09:15.234+0000] {taskinstance.py:3498} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-04-04T01:09:15.235+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

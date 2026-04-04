@@ -1,0 +1,21 @@
+[2026-04-04T01:11:21.703+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-04T01:11:21.727+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: hero_meta_dag.fetch_and_load_heroes manual__2026-04-04T01:00:33.583280+00:00 [queued]>
+[2026-04-04T01:11:21.733+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: hero_meta_dag.fetch_and_load_heroes manual__2026-04-04T01:00:33.583280+00:00 [queued]>
+[2026-04-04T01:11:21.733+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 3
+[2026-04-04T01:11:21.740+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): fetch_and_load_heroes> on 2026-04-04 01:00:33.583280+00:00
+[2026-04-04T01:11:21.745+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=2825) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-04T01:11:21.746+0000] {standard_task_runner.py:63} INFO - Started process 2826 to run task
+[2026-04-04T01:11:21.745+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'hero_meta_dag', 'fetch_and_load_heroes', 'manual__2026-04-04T01:00:33.583280+00:00', '--job-id', '289', '--raw', '--subdir', 'DAGS_FOLDER/hero_meta_dag.py', '--cfg-path', '/tmp/tmpav8kw4an']
+[2026-04-04T01:11:21.747+0000] {standard_task_runner.py:91} INFO - Job 289: Subtask fetch_and_load_heroes
+[2026-04-04T01:11:21.783+0000] {task_command.py:426} INFO - Running <TaskInstance: hero_meta_dag.fetch_and_load_heroes manual__2026-04-04T01:00:33.583280+00:00 [running]> on host 644e61ec38b1
+[2026-04-04T01:11:21.849+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='opendota' AIRFLOW_CTX_DAG_ID='hero_meta_dag' AIRFLOW_CTX_TASK_ID='fetch_and_load_heroes' AIRFLOW_CTX_EXECUTION_DATE='2026-04-04T01:00:33.583280+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-04T01:00:33.583280+00:00'
+[2026-04-04T01:11:21.850+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-04T01:11:21.867+0000] {fetch_heroes.py:19} INFO - Fetching heroes from OpenDota...
+[2026-04-04T01:11:22.499+0000] {fetch_heroes.py:23} INFO - Fetched 127 heroes
+[2026-04-04T01:11:22.518+0000] {fetch_heroes.py:51} INFO - Loaded 127 heroes into raw.heroes
+[2026-04-04T01:11:22.519+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-04-04T01:11:22.520+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-04T01:11:22.534+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=hero_meta_dag, task_id=fetch_and_load_heroes, run_id=manual__2026-04-04T01:00:33.583280+00:00, execution_date=20260404T010033, start_date=20260404T011121, end_date=20260404T011122
+[2026-04-04T01:11:22.569+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-04-04T01:11:22.593+0000] {taskinstance.py:3498} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-04-04T01:11:22.594+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

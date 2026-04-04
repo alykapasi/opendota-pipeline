@@ -1,0 +1,45 @@
+[2026-04-04T00:40:24.526+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-04T00:40:24.550+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: match_pipeline_dag.dbt_run_matches manual__2026-04-04T00:38:18+00:00 [queued]>
+[2026-04-04T00:40:24.555+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: match_pipeline_dag.dbt_run_matches manual__2026-04-04T00:38:18+00:00 [queued]>
+[2026-04-04T00:40:24.555+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 3
+[2026-04-04T00:40:24.562+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): dbt_run_matches> on 2026-04-04 00:38:18+00:00
+[2026-04-04T00:40:24.567+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'match_pipeline_dag', 'dbt_run_matches', 'manual__2026-04-04T00:38:18+00:00', '--job-id', '38', '--raw', '--subdir', 'DAGS_FOLDER/match_pipeline_dag.py', '--cfg-path', '/tmp/tmp57kho7sy']
+[2026-04-04T00:40:24.569+0000] {standard_task_runner.py:91} INFO - Job 38: Subtask dbt_run_matches
+[2026-04-04T00:40:24.569+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=332) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-04T00:40:24.570+0000] {standard_task_runner.py:63} INFO - Started process 333 to run task
+[2026-04-04T00:40:24.613+0000] {task_command.py:426} INFO - Running <TaskInstance: match_pipeline_dag.dbt_run_matches manual__2026-04-04T00:38:18+00:00 [running]> on host d4ede1b799f1
+[2026-04-04T00:40:24.672+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='opendota' AIRFLOW_CTX_DAG_ID='match_pipeline_dag' AIRFLOW_CTX_TASK_ID='dbt_run_matches' AIRFLOW_CTX_EXECUTION_DATE='2026-04-04T00:38:18+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-04T00:38:18+00:00'
+[2026-04-04T00:40:24.672+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-04T00:40:24.680+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-04-04T00:40:24.681+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/airflow/project/dbt && dbt run --profiles-dir . --select stg_matches stg_match_heroes fct_matches fct_match_heroes']
+[2026-04-04T00:40:24.687+0000] {subprocess.py:86} INFO - Output:
+[2026-04-04T00:40:26.081+0000] {subprocess.py:93} INFO - [0m00:40:26  Running with dbt=1.8.0
+[2026-04-04T00:40:26.213+0000] {subprocess.py:93} INFO - [0m00:40:26  Registered adapter: postgres=1.8.0
+[2026-04-04T00:40:26.254+0000] {subprocess.py:93} INFO - [0m00:40:26  Encountered an error:
+[2026-04-04T00:40:26.255+0000] {subprocess.py:93} INFO - Runtime Error
+[2026-04-04T00:40:26.255+0000] {subprocess.py:93} INFO -   Failed to read package: Runtime Error
+[2026-04-04T00:40:26.255+0000] {subprocess.py:93} INFO -     No dbt_project.yml found at expected path /opt/airflow/project/dbt/dbt_packages/dbt_utils/dbt_project.yml
+[2026-04-04T00:40:26.255+0000] {subprocess.py:93} INFO -     Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+[2026-04-04T00:40:26.255+0000] {subprocess.py:93} INFO - 
+[2026-04-04T00:40:26.255+0000] {subprocess.py:93} INFO - 
+[2026-04-04T00:40:26.256+0000] {subprocess.py:93} INFO - Error encountered in /opt/airflow/project/dbt/dbt_packages/dbt_utils
+[2026-04-04T00:40:28.258+0000] {subprocess.py:97} INFO - Command exited with return code 2
+[2026-04-04T00:40:28.260+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-04T00:40:28.277+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 2.
+[2026-04-04T00:40:28.282+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=match_pipeline_dag, task_id=dbt_run_matches, run_id=manual__2026-04-04T00:38:18+00:00, execution_date=20260404T003818, start_date=20260404T004024, end_date=20260404T004028
+[2026-04-04T00:40:28.293+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 38 for task dbt_run_matches (Bash command failed. The command returned a non-zero exit code 2.; 333)
+[2026-04-04T00:40:28.340+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-04-04T00:40:28.351+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

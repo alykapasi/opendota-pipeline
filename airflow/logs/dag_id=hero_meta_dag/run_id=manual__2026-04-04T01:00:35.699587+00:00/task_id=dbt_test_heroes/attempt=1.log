@@ -1,0 +1,43 @@
+[2026-04-04T01:10:20.425+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-04T01:10:20.442+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: hero_meta_dag.dbt_test_heroes manual__2026-04-04T01:00:35.699587+00:00 [queued]>
+[2026-04-04T01:10:20.446+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: hero_meta_dag.dbt_test_heroes manual__2026-04-04T01:00:35.699587+00:00 [queued]>
+[2026-04-04T01:10:20.446+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-04-04T01:10:20.451+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): dbt_test_heroes> on 2026-04-04 01:00:35.699587+00:00
+[2026-04-04T01:10:20.455+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=2723) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-04T01:10:20.456+0000] {standard_task_runner.py:63} INFO - Started process 2724 to run task
+[2026-04-04T01:10:20.456+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'hero_meta_dag', 'dbt_test_heroes', 'manual__2026-04-04T01:00:35.699587+00:00', '--job-id', '282', '--raw', '--subdir', 'DAGS_FOLDER/hero_meta_dag.py', '--cfg-path', '/tmp/tmp0g11gpr0']
+[2026-04-04T01:10:20.457+0000] {standard_task_runner.py:91} INFO - Job 282: Subtask dbt_test_heroes
+[2026-04-04T01:10:20.489+0000] {task_command.py:426} INFO - Running <TaskInstance: hero_meta_dag.dbt_test_heroes manual__2026-04-04T01:00:35.699587+00:00 [running]> on host 644e61ec38b1
+[2026-04-04T01:10:20.541+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='opendota' AIRFLOW_CTX_DAG_ID='hero_meta_dag' AIRFLOW_CTX_TASK_ID='dbt_test_heroes' AIRFLOW_CTX_EXECUTION_DATE='2026-04-04T01:00:35.699587+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-04T01:00:35.699587+00:00'
+[2026-04-04T01:10:20.542+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-04T01:10:20.548+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-04-04T01:10:20.548+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/airflow/project/dbt && dbt test --profiles-dir . --select stg_heroes dim_heroes']
+[2026-04-04T01:10:20.555+0000] {subprocess.py:86} INFO - Output:
+[2026-04-04T01:10:21.810+0000] {subprocess.py:93} INFO - [0m01:10:21  Running with dbt=1.9.0
+[2026-04-04T01:10:21.943+0000] {subprocess.py:93} INFO - [0m01:10:21  Registered adapter: postgres=1.9.0
+[2026-04-04T01:10:22.181+0000] {subprocess.py:93} INFO - [0m01:10:22  Found 6 models, 13 data tests, 2 sources, 550 macros
+[2026-04-04T01:10:22.183+0000] {subprocess.py:93} INFO - [0m01:10:22
+[2026-04-04T01:10:22.183+0000] {subprocess.py:93} INFO - [0m01:10:22  Concurrency: 4 threads (target='dev')
+[2026-04-04T01:10:22.184+0000] {subprocess.py:93} INFO - [0m01:10:22
+[2026-04-04T01:10:22.244+0000] {subprocess.py:93} INFO - [0m01:10:22  1 of 5 START test accepted_values_dim_heroes_primary_attr__str__agi__int__all .. [RUN]
+[2026-04-04T01:10:22.244+0000] {subprocess.py:93} INFO - [0m01:10:22  2 of 5 START test not_null_dim_heroes_hero_id .................................. [RUN]
+[2026-04-04T01:10:22.245+0000] {subprocess.py:93} INFO - [0m01:10:22  3 of 5 START test not_null_dim_heroes_primary_attr ............................. [RUN]
+[2026-04-04T01:10:22.245+0000] {subprocess.py:93} INFO - [0m01:10:22  4 of 5 START test relationships_fct_match_heroes_hero_id__hero_id__ref_dim_heroes_  [RUN]
+[2026-04-04T01:10:22.308+0000] {subprocess.py:93} INFO - [0m01:10:22  2 of 5 PASS not_null_dim_heroes_hero_id ........................................ [[32mPASS[0m in 0.06s]
+[2026-04-04T01:10:22.310+0000] {subprocess.py:93} INFO - [0m01:10:22  1 of 5 PASS accepted_values_dim_heroes_primary_attr__str__agi__int__all ........ [[32mPASS[0m in 0.06s]
+[2026-04-04T01:10:22.311+0000] {subprocess.py:93} INFO - [0m01:10:22  3 of 5 PASS not_null_dim_heroes_primary_attr ................................... [[32mPASS[0m in 0.06s]
+[2026-04-04T01:10:22.311+0000] {subprocess.py:93} INFO - [0m01:10:22  4 of 5 PASS relationships_fct_match_heroes_hero_id__hero_id__ref_dim_heroes_ ... [[32mPASS[0m in 0.06s]
+[2026-04-04T01:10:22.313+0000] {subprocess.py:93} INFO - [0m01:10:22  5 of 5 START test unique_dim_heroes_hero_id .................................... [RUN]
+[2026-04-04T01:10:22.330+0000] {subprocess.py:93} INFO - [0m01:10:22  5 of 5 PASS unique_dim_heroes_hero_id .......................................... [[32mPASS[0m in 0.02s]
+[2026-04-04T01:10:22.339+0000] {subprocess.py:93} INFO - [0m01:10:22
+[2026-04-04T01:10:22.340+0000] {subprocess.py:93} INFO - [0m01:10:22  Finished running 5 data tests in 0 hours 0 minutes and 0.16 seconds (0.16s).
+[2026-04-04T01:10:22.369+0000] {subprocess.py:93} INFO - [0m01:10:22
+[2026-04-04T01:10:22.370+0000] {subprocess.py:93} INFO - [0m01:10:22  [32mCompleted successfully[0m
+[2026-04-04T01:10:22.370+0000] {subprocess.py:93} INFO - [0m01:10:22
+[2026-04-04T01:10:22.371+0000] {subprocess.py:93} INFO - [0m01:10:22  Done. PASS=5 WARN=0 ERROR=0 SKIP=0 TOTAL=5
+[2026-04-04T01:10:24.534+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-04-04T01:10:24.535+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-04T01:10:24.556+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=hero_meta_dag, task_id=dbt_test_heroes, run_id=manual__2026-04-04T01:00:35.699587+00:00, execution_date=20260404T010035, start_date=20260404T011020, end_date=20260404T011024
+[2026-04-04T01:10:24.587+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-04-04T01:10:24.602+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-04-04T01:10:24.603+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

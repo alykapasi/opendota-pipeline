@@ -1,0 +1,23 @@
+[2026-04-04T01:00:58.786+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-04T01:00:58.881+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: match_pipeline_dag.fetch_and_load_matches manual__2026-04-04T01:00:57.381215+00:00 [queued]>
+[2026-04-04T01:00:58.895+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: match_pipeline_dag.fetch_and_load_matches manual__2026-04-04T01:00:57.381215+00:00 [queued]>
+[2026-04-04T01:00:58.897+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-04-04T01:00:58.927+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): fetch_and_load_matches> on 2026-04-04 01:00:57.381215+00:00
+[2026-04-04T01:00:58.945+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'match_pipeline_dag', 'fetch_and_load_matches', 'manual__2026-04-04T01:00:57.381215+00:00', '--job-id', '124', '--raw', '--subdir', 'DAGS_FOLDER/match_pipeline_dag.py', '--cfg-path', '/tmp/tmpk99215iq']
+[2026-04-04T01:00:58.948+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=678) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-04T01:00:58.952+0000] {standard_task_runner.py:63} INFO - Started process 685 to run task
+[2026-04-04T01:00:58.952+0000] {standard_task_runner.py:91} INFO - Job 124: Subtask fetch_and_load_matches
+[2026-04-04T01:00:59.054+0000] {task_command.py:426} INFO - Running <TaskInstance: match_pipeline_dag.fetch_and_load_matches manual__2026-04-04T01:00:57.381215+00:00 [running]> on host 644e61ec38b1
+[2026-04-04T01:00:59.173+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='opendota' AIRFLOW_CTX_DAG_ID='match_pipeline_dag' AIRFLOW_CTX_TASK_ID='fetch_and_load_matches' AIRFLOW_CTX_EXECUTION_DATE='2026-04-04T01:00:57.381215+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-04T01:00:57.381215+00:00'
+[2026-04-04T01:00:59.183+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-04T01:00:59.239+0000] {match_pipeline_dag.py:25} INFO - Current watermark: 8756617242
+[2026-04-04T01:00:59.240+0000] {fetch_matches.py:24} INFO - Fetching matches (less_than_match_id'8756617242)...
+[2026-04-04T01:00:59.663+0000] {fetch_matches.py:28} INFO - Fetched 100 matches
+[2026-04-04T01:00:59.674+0000] {fetch_matches.py:72} INFO - Loaded 100 matches (dupes skipped via ON CONFLICT DO NOTHING)
+[2026-04-04T01:00:59.676+0000] {match_pipeline_dag.py:38} INFO - Watermark updated: 8756617242 -> 8756616984
+[2026-04-04T01:00:59.677+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-04-04T01:00:59.677+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-04T01:00:59.697+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=match_pipeline_dag, task_id=fetch_and_load_matches, run_id=manual__2026-04-04T01:00:57.381215+00:00, execution_date=20260404T010057, start_date=20260404T010058, end_date=20260404T010059
+[2026-04-04T01:00:59.725+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-04-04T01:00:59.768+0000] {taskinstance.py:3498} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-04-04T01:00:59.771+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
